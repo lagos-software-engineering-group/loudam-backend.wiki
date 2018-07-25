@@ -2,9 +2,7 @@
 
 ### Add Incident
 
-```
-An incident is the main model in the LoudAm application (aggregate root). It captures a particular incident as reported by by a user. To post an incident to the backend, the following values will be sent:
-```
+An incident is the main model in the LoudAm application (aggregate root). It captures a particular incident as reported by by a user. To post an incident to the backend, the following values will be sent:```
 
 1. title: A short title, 25 characters will suffice. The api can probably truncate instead of returning a bad response. The mobile and responsive web app should probably validate input.
 1. description: A long description.
@@ -14,39 +12,41 @@ An incident is the main model in the LoudAm application (aggregate root). It cap
 
 The new incident API will have an accepts header of multipart/form-data expected from the client as content type and will respond with an HTTP 202 accepted for a successful incident report. A sample client request will look like this:
 
-`POST  HTTP/1.1`
-`Host: loudam.com/api/incident/new`
-`Content-Type: multipart/form-data; boundary=----WebKitFormBoundary7MA4YWxkTrZu0gW`
-`Cache-Control: no-cache`
 
-`------WebKitFormBoundary7MA4YWxkTrZu0gW`
-`Content-Disposition: form-data; name="title"`
+```
+POST  HTTP/1.1
+Host: loudam.com/api/incident/new
+Content-Type: multipart/form-data; boundary=----WebKitFormBoundary7MA4YWxkTrZu0gW
+Cache-Control: no-cache
 
-`Trailer fire on Otedola Bridge`
-`------WebKitFormBoundary7MA4YWxkTrZu0gW`
-`Content-Disposition: form-data; name="description"`
+------WebKitFormBoundary7MA4YWxkTrZu0gW
+Content-Disposition: form-data; name="title"
 
-`A raging trailer fire is happening on Otedola bridge as we speak. This spells a lot of trouble for everyone plying that route. Please inform authority and colleagues asap.`
-`------WebKitFormBoundary7MA4YWxkTrZu0gW`
-`Content-Disposition: form-data; name="location"`
+Trailer fire on Otedola Bridge
+------WebKitFormBoundary7MA4YWxkTrZu0gW
+Content-Disposition: form-data; name="description"
 
-`6.627964, 3.364308`
-`------WebKitFormBoundary7MA4YWxkTrZu0gW`
-`Content-Disposition: form-data; name="tags"`
+A raging trailer fire is happening on Otedola bridge as we speak. This spells a lot of trouble for everyone plying that route. Please inform authority and colleagues asap.
+------WebKitFormBoundary7MA4YWxkTrZu0gW
+Content-Disposition: form-data; name="location"
 
-`police, "fire service", lastma`
-`------WebKitFormBoundary7MA4YWxkTrZu0gW`
-`Content-Disposition: form-data; name="image1"; filename="errorimage.jpg"`
-`Content-Type: image/jpeg`
+6.627964, 3.364308
+------WebKitFormBoundary7MA4YWxkTrZu0gW
+Content-Disposition: form-data; name="tags"
 
-
-`------WebKitFormBoundary7MA4YWxkTrZu0gW`
-`Content-Disposition: form-data; name="video1"; filename="w_fraa04.pdf"`
-`Content-Type: application/pdf`
+police, "fire service", lastma
+------WebKitFormBoundary7MA4YWxkTrZu0gW
+Content-Disposition: form-data; name="image1"; filename="errorimage.jpg"
+Content-Type: image/jpeg
 
 
-`------WebKitFormBoundary7MA4YWxkTrZu0gW--`
+------WebKitFormBoundary7MA4YWxkTrZu0gW
+Content-Disposition: form-data; name="video1"; filename="w_fraa04.pdf"
+Content-Type: application/pdf
 
+
+------WebKitFormBoundary7MA4YWxkTrZu0gW--
+```
 
 ### Add Comment
 
