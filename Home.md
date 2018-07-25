@@ -1,4 +1,6 @@
 Welcome to the loudam-backend wiki!
 
-The APIs documented and marked internal are for internal consumption by the LoudAm mobile and PWA clients being delivered by the frontend and mobile teams. The internal APIs will serve as reference documentation for these developers.
+The APIs currently documented here for internal consumption by the LoudAm mobile and PWA clients being delivered by the frontend and mobile teams. The internal APIs will serve as reference documentation for these developers.
 
+1. [Incident APIs](https://github.com/lagos-software-engineering-group/loudam-backend/wiki/API-Documentation-Incidents)
+1. Cause API
