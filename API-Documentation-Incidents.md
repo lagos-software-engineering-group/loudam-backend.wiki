@@ -2,6 +2,8 @@
 
 ## Incident
 
+### Add Incident
+
 An incident is the main model in the LoudAm application (aggregate root). It captures a particular incident as reported by by a user. To post an incident to the backend, the following values will be sent:
 
 1. title: A short title, 25 characters will suffice. The api can probably truncate instead of returning a bad response. The mobile and responsive web app should probably validate input.
@@ -12,37 +14,42 @@ An incident is the main model in the LoudAm application (aggregate root). It cap
 
 The new incident API will have an accepts header of multipart/form-data expected from the client as content type and will respond with an HTTP 202 accepted for a successful incident report. A sample client request will look like this:
 
-POST  HTTP/1.1
-Host: localhost:8090
-Content-Type: multipart/form-data; boundary=----WebKitFormBoundary7MA4YWxkTrZu0gW
-Cache-Control: no-cache
-Postman-Token: 343010c0-97cb-4a88-afff-8e693cc4335d
+`POST  HTTP/1.1`
+`Host: loudam.com/api/incident/new`
+`Content-Type: multipart/form-data; boundary=----WebKitFormBoundary7MA4YWxkTrZu0gW`
+`Cache-Control: no-cache`
 
-------WebKitFormBoundary7MA4YWxkTrZu0gW
-Content-Disposition: form-data; name="title"
+`------WebKitFormBoundary7MA4YWxkTrZu0gW`
+`Content-Disposition: form-data; name="title"`
 
-Trailer fire on Otedola Bridge
-------WebKitFormBoundary7MA4YWxkTrZu0gW
-Content-Disposition: form-data; name="description"
+`Trailer fire on Otedola Bridge`
+`------WebKitFormBoundary7MA4YWxkTrZu0gW`
+`Content-Disposition: form-data; name="description"`
 
-A raging trailer fire is happening on Otedola bridge as we speak. This spells a lot of trouble for everyone plying that route. Please inform authority and colleagues asap.
-------WebKitFormBoundary7MA4YWxkTrZu0gW
-Content-Disposition: form-data; name="location"
+`A raging trailer fire is happening on Otedola bridge as we speak. This spells a lot of trouble for everyone plying that route. Please inform authority and colleagues asap.`
+`------WebKitFormBoundary7MA4YWxkTrZu0gW`
+`Content-Disposition: form-data; name="location"`
 
-6.627964, 3.364308
-------WebKitFormBoundary7MA4YWxkTrZu0gW
-Content-Disposition: form-data; name="tags"
+`6.627964, 3.364308`
+`------WebKitFormBoundary7MA4YWxkTrZu0gW`
+`Content-Disposition: form-data; name="tags"`
 
-police, "fire service", lastma
-------WebKitFormBoundary7MA4YWxkTrZu0gW
-Content-Disposition: form-data; name="image1"; filename="errorimage.jpg"
-Content-Type: image/jpeg
-
-
-------WebKitFormBoundary7MA4YWxkTrZu0gW
-Content-Disposition: form-data; name="video1"; filename="w_fraa04.pdf"
-Content-Type: application/pdf
+`police, "fire service", lastma`
+`------WebKitFormBoundary7MA4YWxkTrZu0gW`
+`Content-Disposition: form-data; name="image1"; filename="errorimage.jpg"`
+`Content-Type: image/jpeg`
 
 
-------WebKitFormBoundary7MA4YWxkTrZu0gW--
+`------WebKitFormBoundary7MA4YWxkTrZu0gW`
+`Content-Disposition: form-data; name="video1"; filename="w_fraa04.pdf"`
+`Content-Type: application/pdf`
 
+
+`------WebKitFormBoundary7MA4YWxkTrZu0gW--`
+
+
+### Add Comment
+
+Users can add comments to an existing incident. To add comments to an existing incident, the following fields will be captured.
+
+1. description: A textual description of the comment.
