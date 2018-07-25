@@ -7,4 +7,42 @@ An incident is the main model in the LoudAm application (aggregate root). It cap
 1. title: A short title, 25 characters will suffice. The api can probably truncate instead of returning a bad response. The mobile and responsive web app should probably validate input.
 1. description: A long description.
 1. location: A GeoPoint. This will be sent from the client, a double longitude and latitude value.
+1. tags: A set of related string tags that go along with an incident
 1. files: Images, audio and videos that can be uploaded along with an incident. JPEG, PNG, mp3, webm, mp4
+
+The new incident API will have an accepts header of multipart/form-data expected from the client as content type and will respond with an HTTP 202 accepted for a successful incident report. A sample client request will look like this:
+
+POST  HTTP/1.1
+Host: localhost:8090
+Content-Type: multipart/form-data; boundary=----WebKitFormBoundary7MA4YWxkTrZu0gW
+Cache-Control: no-cache
+Postman-Token: 343010c0-97cb-4a88-afff-8e693cc4335d
+
+------WebKitFormBoundary7MA4YWxkTrZu0gW
+Content-Disposition: form-data; name="title"
+
+Trailer fire on Otedola Bridge
+------WebKitFormBoundary7MA4YWxkTrZu0gW
+Content-Disposition: form-data; name="description"
+
+A raging trailer fire is happening on Otedola bridge as we speak. This spells a lot of trouble for everyone plying that route. Please inform authority and colleagues asap.
+------WebKitFormBoundary7MA4YWxkTrZu0gW
+Content-Disposition: form-data; name="location"
+
+6.627964, 3.364308
+------WebKitFormBoundary7MA4YWxkTrZu0gW
+Content-Disposition: form-data; name="tags"
+
+police, "fire service", lastma
+------WebKitFormBoundary7MA4YWxkTrZu0gW
+Content-Disposition: form-data; name="image1"; filename="errorimage.jpg"
+Content-Type: image/jpeg
+
+
+------WebKitFormBoundary7MA4YWxkTrZu0gW
+Content-Disposition: form-data; name="video1"; filename="w_fraa04.pdf"
+Content-Type: application/pdf
+
+
+------WebKitFormBoundary7MA4YWxkTrZu0gW--
+
