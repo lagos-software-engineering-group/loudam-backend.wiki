@@ -1,6 +1,4 @@
-# API Set
-
-## Incident
+# API Set1: Incidents
 
 ### Add Incident
 
@@ -53,3 +51,26 @@ The new incident API will have an accepts header of multipart/form-data expected
 Users can add comments to an existing incident. To add comments to an existing incident, the following fields will be captured.
 
 1. description: A textual description of the comment.
+
+
+### Upvote and Downvote Incident
+
+
+
+### Upvote and Downvote Comment
+
+
+
+
+### Follow People
+
+
+
+
+### Get Incidents
+
+
+
+
+### Filter Incidents By Tags
+
