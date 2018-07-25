@@ -49,10 +49,26 @@ Content-Type: application/pdf
 ```
 
 ### Add Comment
-
 Users can add comments to an existing incident. To add comments to an existing incident, the following fields will be captured.
 
 1. description: A textual description of the comment.
+1. geoopoint: The location of the person sending the comment if available.
+
+If comments are to support posting of media as well, we'll be changing the accept header then. Currently this api will support simple application/json content type.
+
+```
+POST /api/incident/40002 HTTP/1.1
+Host: loudam.com
+Auth: token 4893849384938493894839
+Content-Type: application/json
+Cache-Control: no-cache
+
+{
+	"comment": "I just saw with my eyes, cars burnining everywhere, this is hell in Lagos, save us Jah!",
+	"geopoint": "6.4299514,3.4402126"
+}
+```
+This will posted /api/incident/{incident-id} where incident id in this example is 40002
 
 
 ### Upvote and Downvote Incident
