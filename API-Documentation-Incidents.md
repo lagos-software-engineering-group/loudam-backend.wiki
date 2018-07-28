@@ -110,7 +110,3 @@ Cache-Control: no-cache
 
 ### Upvote and Downvote Comment
 
-
-
-### Get Incidents
-
