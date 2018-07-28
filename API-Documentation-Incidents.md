@@ -2,6 +2,8 @@
 
 ### Add Incident
 
+_**POST to /api/incidents**_
+
 An incident is the main model in the LoudAm application (aggregate root). It captures a particular incident as reported by by a user. To post an incident to the backend, the following values will be sent:```
 
 1. title: A short title, 25 characters will suffice. The api can probably truncate instead of returning a bad response. The mobile and responsive web app should probably validate input.
@@ -15,7 +17,7 @@ The new incident API will have an accepts header of multipart/form-data expected
 
 ```
 POST  HTTP/1.1
-Host: loudam.com/api/incident/new
+Host: loudam.com/api/incidents
 Content-Type: multipart/form-data; boundary=----WebKitFormBoundary7MA4YWxkTrZu0gW
 Cache-Control: no-cache
 
@@ -47,6 +49,12 @@ Content-Type: application/pdf
 
 ------WebKitFormBoundary7MA4YWxkTrZu0gW--
 ```
+
+### Get Incident
+
+GET /api/incidents/{incident-id}
+Retrieve the details of a single incident.
+
 
 ### Add Comment
 Users can add comments to an existing incident. To add comments to an existing incident, the following fields will be captured.
