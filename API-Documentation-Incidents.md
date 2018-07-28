@@ -2,7 +2,7 @@
 
 ### Add Incident
 
-_**POST to /api/incidents**_
+_**POST /api/incidents**_
 
 An incident is the main model in the LoudAm application (aggregate root). It captures a particular incident as reported by by a user. To post an incident to the backend, the following values will be sent:```
 
@@ -17,7 +17,7 @@ The new incident API will have an accepts header of multipart/form-data expected
 
 ```
 POST  HTTP/1.1
-Host: loudam.com/api/incidents
+Host: /api/incidents
 Content-Type: multipart/form-data; boundary=----WebKitFormBoundary7MA4YWxkTrZu0gW
 Cache-Control: no-cache
 
@@ -50,13 +50,22 @@ Content-Type: application/pdf
 ------WebKitFormBoundary7MA4YWxkTrZu0gW--
 ```
 
+### Get Incidents
+
+_**GET /api/incidents**_
+Return incidents from the API as a sequence of incidents.
+
+
 ### Get Incident
 
-GET /api/incidents/{incident-id}
+_**GET /api/incidents/:incidentId**_
 Retrieve the details of a single incident.
 
 
 ### Add Comment
+
+_**POST /api/incidents/40002/comments**_
+
 Users can add comments to an existing incident. To add comments to an existing incident, the following fields will be captured.
 
 1. description: A textual description of the comment.
@@ -65,7 +74,7 @@ Users can add comments to an existing incident. To add comments to an existing i
 If comments are to support posting of media as well, we'll be changing the accept header then. Currently this api will support simple application/json content type.
 
 ```
-POST /api/incident/40002 HTTP/1.1
+POST /api/incidents/40002/comments HTTP/1.1
 Host: loudam.com
 Auth: token 4893849384938493894839
 Content-Type: application/json
@@ -81,22 +90,27 @@ This will posted /api/incident/{incident-id} where incident id in this example i
 
 ### Upvote and Downvote Incident
 
+_**POST /api/incidents/:incidentId/upvote**_
 
+_**POST /api/incidents/:incidentId/downvote**_
+
+Users can upvote or downvote a reported incident. The server side will capture the time, user and location of the person making the upvote or downvote.
+
+```
+POST /api/incidents/:incidentId/upvote HTTP/1.1
+Host: loudam.com
+Auth: token 4893849384938493894839
+Content-Type: application/json
+Cache-Control: no-cache
+
+{
+	"geopoint": "6.4299514,3.4402126"
+}
+```
 
 ### Upvote and Downvote Comment
 
 
 
-
-### Follow People
-
-
-
-
 ### Get Incidents
-
-
-
-
-### Filter Incidents By Tags
 
